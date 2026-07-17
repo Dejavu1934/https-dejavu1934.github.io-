@@ -1,144 +1,341 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#2196F3" id="themeColor">
-<title>𝐒𝐞𝐬𝐥𝐢𝐡𝐨𝐛𝐢</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}html,body{font-family:Arial,sans-serif;background:#e8e2d5;height:100%;overflow:hidden}body{display:flex;flex-direction:column}
-.login-page{display:flex;align-items:flex-start;justify-content:center;height:100vh;background:#e8e2d5;padding-top:80px}.login-box{background:white;padding:0;width:90%;max-width:320px;box-shadow:0 4px 15px rgba(0,0,0,0.2);border-radius:3px}.login-header{text-align:center;padding:18px 0 13px 0;border-bottom:1px solid #eee;font-size:20px;color:#555;font-weight:500}.login-content{padding:18px}.input-group{position:relative;margin-bottom:12px;border:1px solid #ccc;border-radius:3px;background:#f9f9f9;display:flex;align-items:center;height:44px}.input-group i{color:#999;margin:0 12px;font-size:18px}.input-group input{flex:1;border:none;background:transparent;padding:12px 8px 12px 0;font-size:15px;outline:none}.sh-logo{width:22px;height:22px;background:#2196F3;color:white;border-radius:2px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:10px;margin-right:10px;flex-shrink:0}.gender-group{display:flex;gap:0;margin-bottom:12px;border:1px solid #ccc;border-radius:3px;overflow:hidden;height:38px}.gender-btn{flex:1;padding:8px;border:none;background:#f9f9f9;font-size:14px;cursor:pointer;color:#666}.gender-btn.active{background:#e0e0e0;color:#333;font-weight:500}.gender-btn:first-child{border-right:1px solid #ccc}.connect-btn{width:100%;padding:11px;background:linear-gradient(to bottom,#ffcc33,#ffaa00);border:1px solid #e69500;border-radius:25px;font-size:16px;font-weight:bold;color:#5a3d00;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.2);margin-bottom:12px}.connect-btn:active{background:linear-gradient(to bottom,#ffaa00,#ff9900)}.login-footer{display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;font-size:13px;color:#666}.login-footer span{cursor:pointer}.login-footer span:active{color:#2196F3}
-.popup-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:2000;align-items:center;justify-content:center}.popup-overlay.show{display:flex}.popup-box{background:white;padding:20px;border-radius:8px;width:80%;max-width:300px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.3)}.popup-box h3{margin-bottom:15px;color:#2196F3;font-size:18px}.popup-box p{margin-bottom:15px;color:#333;font-size:15px;line-height:1.6}.popup-close{padding:8px 25px;background:#2196F3;color:white;border:none;border-radius:5px;font-size:15px;cursor:pointer}.loader{border:3px solid #f3f3f3;border-top:3px solid #4CAF50;border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:0 auto 15px auto}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-.main-app{display:none;height:100%;flex-direction:column}.main-app.show{display:flex}
-.topbar{background:#2196F3;color:white;display:flex;align-items:center;padding:15px 15px 12px 15px;padding-top:calc(env(safe-area-inset-top,0px) + 15px);position:fixed;top:0;left:0;right:0;z-index:1000;height:60px}.topbar-title{font-size:18px;font-weight:bold;flex:1;cursor:pointer}.topbar-icons{display:flex;gap:18px}.topbar-icons i{font-size:20px;position:relative;cursor:pointer}.user-count{position:absolute;top:-5px;right:-8px;background:white;color:#2196F3;font-size:11px;border-radius:10px;padding:1px 5px;font-weight:bold}.bar-line{position:absolute;bottom:0;left:0;height:3px;background:white;width:120px;transition:.3s}.content{flex:1;overflow-y:auto;padding:60px 0 0 0;position:relative;transition:padding.3s;background:white}.content.loby-active{padding:60px 0 65px 0}.page{display:none}.page.active{display:block}.mic-row{display:flex;justify-content:space-around;margin:20px 10px}.mic-btn{width:60px;height:60px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.2)}.mic-btn i{color:#2196F3;font-size:24px}.welcome-text{background:white;text-align:center;padding:8px;border-radius:20px;margin:0 50px;font-size:14px}
-/* OKLAR GÜNCEL */
-.arrow-btn{position:fixed;top:50%;transform:translateY(-50%);width:45px;height:45px;background:white;border-radius:50%;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;z-index:900}.arrow-btn.show{display:flex}#leftArrow{left:0;border-radius:0 50% 50% 0}#rightArrow{right:0;border-radius:50% 0 0 50%}.arrow-btn i{color:#2196F3;font-size:20px}.arrow-badge{position:absolute;top:-2px;background:#f44336;color:white;font-size:10px;border-radius:10px;padding:2px 5px;font-weight:bold;min-width:16px;text-align:center}#leftArrow .arrow-badge{right:-2px}#rightArrow .arrow-badge{left:-2px}
-/* YAN PANELLER YENİ */
-.side-panel{position:fixed;top:0;height:100%;width:65%;background:white;z-index:1500;box-shadow:0 0 20px rgba(0,0,0,0.3);transition:transform .3s ease;overflow-y:auto;display:flex;flex-direction:column}.side-panel-left{left:0;transform:translateX(-100%)}.side-panel-left.show{transform:translateX(0)}.side-panel-right{right:0;transform:translateX(100%)}.side-panel-right.show{transform:translateX(0)}.panel-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:1499;display:none}.panel-overlay.show{display:block}.panel-header{background:#2196F3;color:white;padding:15px;padding-top:calc(env(safe-area-inset-top,0px) + 15px);display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:10}.panel-header i{font-size:22px;cursor:pointer}.panel-header h3{flex:1;font-size:18px;font-weight:500}.panel-search{display:flex;align-items:center;background:white;padding:12px 15px;gap:10px;border-bottom:1px solid #eee}.panel-search i{color:#999;font-size:18px}.panel-search input{border:none;outline:none;flex:1;font-size:15px}.panel-list{flex:1;overflow-y:auto}.panel-item{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #f0f0f0;gap:12px;cursor:pointer}.panel-item:active{background:#f5f5f5}.panel-item-avatar{width:40px;height:40px;border-radius:50%;background:#ddd;flex-shrink:0;object-fit:cover}.panel-item-info{flex:1}.panel-item-name{font-size:15px;color:#000;margin-bottom:2px}.panel-item-desc{font-size:13px;color:#666}.panel-item-badge{background:#2196F3;color:white;font-size:12px;border-radius:3px;padding:2px 8px;font-weight:500}.panel-item i.fa-heart{color:#ddd;font-size:18px}.panel-item i.fa-lock{color:#999;font-size:16px}.panel-item i.fa-chevron-right{color:#999;font-size:14px}
-.keyboard{background:white;display:none;align-items:center;padding:8px 8px 8px 10px;gap:12px;border-top:1px solid #ddd;position:fixed;bottom:0;left:0;right:0;z-index:1000;height:55px}.keyboard.show{display:flex}.keyboard i{font-size:21px;color:#666;cursor:pointer;flex-shrink:0}.keyboard input{flex:1;border:none;background:#f1f1f1;padding:10px 15px;border-radius:25px;outline:none;min-width:0}.popup-menu{position:fixed;bottom:60px;right:10px;background:white;border-radius:8px;width:250px;box-shadow:0 -2px 10px rgba(0,0,0,0.2);display:none;z-index:1100}.popup-menu.show{display:block}.menu-item{display:flex;align-items:center;padding:15px;border-bottom:1px solid #eee;gap:15px}.menu-item i{width:20px;color:#666}.switch{margin-left:auto}
-.users-page{background:white;min-height:100%}.users-tabs{display:flex;background:white;border-radius:20px;margin:5px 15px 0 15px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.1);height:36px}.users-tab{flex:1;text-align:center;padding:8px 0;font-size:14px;font-weight:500;cursor:pointer;background:white;color:#2196F3;line-height:20px}.users-tab.active{background:#2196F3;color:white}.search-box{display:flex;align-items:center;background:white;margin:8px 15px 0 15px;padding:10px 0;gap:10px;border-bottom:1px solid #ccc}.search-box i{color:#999;font-size:18px}.search-box input{border:none;outline:none;flex:1;font-size:15px;color:#666}.user-list-container{background:white}.user-list{display:none}.user-list.active{display:block}.user-item{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #ccc;position:relative;background:white}.user-avatar{width:45px;height:45px;border-radius:50%;background:#ddd;margin-right:12px;flex-shrink:0;object-fit:cover}.user-info{flex:1;min-width:0;padding-right:30px}.user-name{font-size:16px;font-weight:500;margin-bottom:2px;color:#000}.user-desc{font-size:14px;color:#666;margin-bottom:2px}.user-status{font-size:13px;color:#4CAF50;font-weight:500}.user-device-badge{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:16px;color:#999}
-.calls-page{background:white;min-height:100%}.calls-tabs{display:flex;background:white;border-radius:20px;margin:5px 15px 0 15px;overflow:hidden;border:1px solid #2196F3;height:36px}.calls-tab{flex:1;text-align:center;padding:8px 0;font-size:14px;font-weight:500;cursor:pointer;background:white;color:#2196F3;border-right:1px solid #2196F3;line-height:20px}.calls-tab:last-child{border-right:none}.calls-tab.active{background:#2196F3;color:white;border-radius:20px}.calls-search{display:flex;align-items:center;background:white;margin:8px 15px 0 15px;padding:10px 0;gap:10px;border-bottom:1px solid #ccc}.calls-search i{color:#999;font-size:18px}.calls-search input{border:none;outline:none;flex:1;font-size:15px;color:#666}.calls-list-container{background:white}.calls-list{display:none}.calls-list.active{display:block}.empty-calls{text-align:center;padding:60px 30px 30px}.empty-calls i{font-size:70px;color:#ddd;margin-bottom:15px}.empty-calls p{font-size:16px;color:#999;margin-bottom:40px}.calls-info{padding:0 30px;text-align:center;color:#999;font-size:14px;line-height:1.6}
-.msg-search{display:flex;align-items:center;background:white;padding:12px 15px;gap:10px;border-bottom:1px solid #eee}.msg-search i{color:#999;font-size:18px}.msg-search input{border:none;outline:none;flex:1;font-size:15px;color:#666}.empty-inbox{text-align:center;padding:60px 30px 30px 30px}.empty-inbox i{font-size:70px;color:#ddd;margin-bottom:15px}.empty-inbox p{font-size:16px;color:#999;margin-bottom:40px}.msg-info{padding:0 30px;text-align:center;color:#999;font-size:14px;line-height:1.6}.msg-info i{color:#999}
-.settings-page{background:#f5f5f5;min-height:100%;padding-bottom:20px}.profile-card{display:flex;align-items:center;padding:15px;background:white;border-bottom:1px solid #e0e0e0;margin-bottom:8px}.profile-avatar{width:60px;height:60px;border-radius:3px;background:#ddd;margin-right:12px;object-fit:cover;border:1px solid #ccc}.profile-info{flex:1}.profile-name{font-size:16px;font-weight:500;color:#000;margin-bottom:3px}.profile-type{font-size:14px;color:#666;margin-bottom:3px}.profile-status{font-size:14px;color:#4CAF50}.profile-arrow{color:#999;font-size:18px}.settings-section{background:white;margin-bottom:8px}.settings-item{display:flex;align-items:center;padding:14px 15px;border-bottom:1px solid #f0f0f0;gap:12px}.settings-item:last-child{border-bottom:none}.settings-item i{width:22px;color:#666;font-size:18px;text-align:center}.settings-label{flex:1;font-size:15px;color:#333}.settings-checkbox{width:22px;height:22px;border:2px solid #999;border-radius:3px;cursor:pointer;position:relative}.settings-checkbox.checked{background:#2196F3;border-color:#2196F3}.settings-checkbox.checked::after{content:'✓';position:absolute;top:-2px;left:3px;color:white;font-size:16px;font-weight:bold}.settings-header{padding:12px 15px;background:#f5f5f5;font-size:13px;color:#666;font-weight:500;text-transform:uppercase}.theme-colors{display:flex;gap:10px;padding:12px 15px;justify-content:space-between}.theme-color{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;flex-shrink:0}.theme-color.active{border-color:#333;border-width:3px}.theme-red{background:#f44336}.theme-pink{background:#e91e63}.theme-blue{background:#2196F3}.theme-green{background:#4CAF50}.theme-orange{background:#ff9800}.theme-gray{background:#9e9e9e}.theme-black{background:#000}.toggle-switch{width:48px;height:26px;background:#ccc;border-radius:13px;position:relative;cursor:pointer;transition:.3s}.toggle-switch.active{background:#4CAF50}.toggle-switch::after{content:'';position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:2px;left:2px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}.toggle-switch.active::after{left:24px}.settings-arrow{color:#999;font-size:16px}.settings-danger{color:#f44336!important}
-</style>
-</head>
-<body><div class="login-page" id="loginPage">
-  <div class="login-box">
-    <div class="login-header">𝐒𝐞𝐬𝐥𝐢𝐡𝐨𝐛𝐢</div>
-    <div class="login-content">
-      <div class="input-group">
-        <i class="fas fa-user"></i>
-        <input type="text" id="nickInput" placeholder="Rumuz...">
-        <div class="sh-logo">SH</div>
-      </div>
-      <div class="gender-group">
-        <button class="gender-btn active" data-gender="erkek">Erkek</button>
-        <button class="gender-btn" data-gender="kadin">Kadın</button>
-      </div>
-      <button class="connect-btn" onclick="baglan()">Bağlan!</button>
-    </div>
-    <div class="login-footer">
-      <span onclick="showPopup('gizlilik')">Gizlilik</span>
-      <span onclick="showPopup('sahip')">Site Sahibi</span>
-      <span onclick="showPopup('kurallar')">Kurallar</span>
-    </div>
-  </div>
+cd /var/www/seslihobi/public && cat > sohbet.html << 'SON'
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SesliHobi</title><script src="/socket.io/socket.io.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#e8e0d8 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.05"><g fill="none" stroke="%23000" stroke-width="1.5"><rect x="30" y="30" width="50" height="35" rx="4"/><circle cx="120" cy="47" r="15"/><rect x="170" y="32" width="60" height="30" rx="3"/><path d="M60 110h80v50h-80z"/><circle cx="180" cy="135" r="20"/><rect x="230" y="120" width="50" height="35"/><path d="M35 200l25-20 25 20-25 20z"/><rect x="110" y="200" width="55" height="30" rx="4"/><circle cx="210" cy="215" r="22"/><rect x="30" y="270" width="45" height="25"/><circle cx="115" cy="282" r="14"/><path d="M160 260h70v40h-70z"/></g></svg>');height:100vh;display:flex;flex-direction:column;overflow:hidden}.bar{background:#2196F3;color:white;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;align-items:center;position:relative;flex-shrink:0;z-index:400}.bar::after{content:'';position:absolute;bottom:0;left:0;width:95px;height:3px;background:white;transition:all 0.3s}#odaAdi{cursor:pointer;padding:2px 4px;border-radius:4px}.sag{display:flex;gap:22px;align-items:center;font-size:24px}.sag span{cursor:pointer;opacity:0.7;position:relative;padding:4px;transition:all 0.2s}.sag span.aktif{opacity:1;border-bottom:3px solid white}.sayi{position:absolute;background:#fff;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;top:-4px;right:-8px;font-weight:bold;border:1px solid #2196F3}.sayfa{flex:1;display:none;flex-direction:column;overflow:hidden}.sayfa.aktif{display:flex}.kisiTab{background:white;padding:12px 16px;display:flex;justify-content:center;border-bottom:1px solid #eee}.tabKutu{display:flex;background:#e0e0e0;border-radius:25px;overflow:hidden;width:100%;max-width:360px}.tabBtn{flex:1;padding:10px 12px;border:none;background:transparent;font-size:15px;font-weight:600;color:#2196F3;cursor:pointer;white-space:nowrap}.tabBtn.aktif{background:#2196F3;color:white}.arama{padding:10px 16px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px}.arama input{flex:1;border:none;outline:none;font-size:15px;background:#f5f5f5;padding:10px 16px;border-radius:22px}.panelIcerik{flex:1;overflow-y:auto;background:white}.kisiItem{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #f0f0f0}.kisiItem:active{background:#f5f5f5}.avatar{width:48px;height:48px;border-radius:50%;background:#e3f2fd;margin-right:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.avatar svg{width:26px;height:26px;fill:#2196F3}.avatar img{width:100%;height:100%;object-fit:cover}.kisiBilgi{flex:1}.kisiAd{font-size:16px;font-weight:500;color:#212121}.kisiStatu{font-size:14px;color:#757575;margin-top:3px}.panelSol{position:fixed;left:-100%;top:0;width:75%;height:100%;background:#f5f5f5;transition:all 0.3s;z-index:500;box-shadow:2px 0 10px rgba(0,0,0,0.3)}.panelSol.acik{left:0}.panelBaslik{background:#2196F3;color:white;padding:12px 16px;font-size:18px;display:flex;align-items:center;gap:12px}.geriBtn{font-size:24px;cursor:pointer;font-weight:bold}.odaSatir{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;background:white}.odaSatir:active{background:#f0f0f0}.odaSatir.aktif.odaAd{color:#2196F3;font-weight:600}.kalp{font-size:22px;color:#bbb;margin-right:12px}.odaAd{flex:1;font-size:16px}.odaBadge{background:#2196F3;color:white;font-size:12px;padding:2px 7px;border-radius:4px;margin-right:8px;font-weight:bold;min-width:18px;text-align:center}.kilit{color:#2196F3;font-size:18px;margin-right:8px}.okIkon{color:#999;font-size:18px}.mikAlan{padding:16px 0 45px;position:relative;flex-shrink:0}.mikKutu{margin:0 4px;display:flex;justify-content:space-between;align-items:flex-start}.mikItem{display:flex;flex-direction:column;align-items:center;gap:3px;z-index:5}.mik{width:48px;height:48px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.3);cursor:pointer}.mik svg{width:22px;height:22px;fill:#2196F3}.mik.aktif{background:#4CAF50}.mik.aktif svg{fill:white}.mikYazi{font-size:10px;color:#666;font-weight:500}.ok{position:absolute;top:95px;width:40px;height:50px;background:white;display:flex;align-items:center;justify-content:center;font-size:24px;color:#2196F3;box-shadow:0 3px 8px rgba(0,0,0,0.3);cursor:pointer;font-weight:bold;z-index:40}.ok.sol{left:0;border-radius:0 25px 25px 0;padding-left:6px}.ok.sag{right:0;border-radius:25px 0 0 25px;padding-right:6px}.bildirim{position:absolute;top:-4px;right:-4px;background:#2196F3;color:white;font-size:10px;min-width:16px;height:16px;padding:0 4px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid white}.kural{background:white;padding:6px 18px;border-radius:18px;text-align:center;margin:35px auto 10px;width:130px;box-shadow:0 2px 5px rgba(0,0,0,0.15);font-size:13px}.mesajAlan{flex:1;padding:12px 8px 140px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;justify-content:flex-start}.msgSatir{display:flex;margin-bottom:12px;align-items:flex-end;gap:6px;padding:0 4px}.msgSatir.benim{justify-content:flex-end}.msgAvatar{width:36px;height:36px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.msgAvatar svg{width:20px;height:20px;fill:#2196F3}.msgAvatar img{width:100%;height:100%;object-fit:cover}.msg{max-width:75%;padding:7px 10px 18px 10px;border-radius:12px;font-size:15px;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,0.15);position:relative;min-width:60px}.msg.sol{background:#f1f1f1;color:#000;border-bottom-left-radius:4px;margin-left:6px}.msg.sol::before{content:'';position:absolute;left:-6px;bottom:0;width:0;height:0;border-style:solid;border-width:0 6px 0;border-color:transparent #f1f1f1 transparent transparent}.msg.sag{background:#d9fdd3;color:#000;border-bottom-right-radius:4px;margin-right:6px}.msg.sag::after{content:'';position:absolute;right:-6px;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 6px 6px;border-color:transparent transparent #d9fdd3 transparent}.msgNick{font-size:13px;font-weight:600;margin-bottom:2px;color:#2196F3;display:block;width:100%}.msgText{line-height:1.4;padding-bottom:2px;display:block;width:100%}.msgSaat{position:absolute;bottom:4px;right:8px;font-size:11px;color:#7a7a}.msg.sag.msgSaat{color:#4a4a4a}.msg.sistem{align-self:center;background:#fff3cd;color:#856404;font-style:italic;max-width:90%;text-align:center;border-radius:12px;padding:6px 12px}.msg.sistem::before,.msg.sistem::after{display:none}.altBar{position:fixed;bottom:0;left:0;right:0;background:white;padding:8px 10px;display:flex;gap:8px;align-items:center;border-top:1px solid #ddd;z-index:100}.altBar input{flex:1;padding:11px 16px;border:none;border-radius:22px;background:#f5f5;font-size:15px;outline:none}.altBar button{width:36px;height:36px;border:none;background:none;font-size:24px;cursor:pointer;color:#666;display:flex;align-items:center;justify-content:center}.gonder{color:#2196F3!important;font-weight:bold}.hediye{position:fixed;bottom:78px;right:14px;width:54px;height:54px;background:#616161;border-radius:50%;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:50;display:flex;align-items:center;justify-content:center}</style></head><body><div class="bar"><span id="odaAdi" onclick="sayfaGec('sohbet')">Boş oda</span><div class="sag"><span id="tabKisi" onclick="sayfaGec('kisiler')">👥<span class="sayi" id="kisiSayisi">0</span></span><span id="tabMesaj" onclick="sayfaGec('mesajlar')">💬</span><span id="tabAra" onclick="sayfaGec('arama')">📞</span><span id="tabAyar" onclick="sayfaGec('ayarlar')">⚙️</span></div></div>
+
+<!-- SOHBET SAYFASI -->
+<div class="sayfa aktif" id="sayfaSohbet">
+<div class="panelSol" id="panelSol"><div class="panelBaslik"><span class="geriBtn" onclick="panelKapat('sol')">←</span><span style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">♡</span><span>Odalar</span></span></div><div class="arama"><span>🔍</span><input type="text" placeholder="Ara..." id="odaAra" oninput="odaFiltre()"></div><div class="panelIcerik" id="odaListesi"></div></div>
+<div class="mikAlan"><div class="ok sol" onclick="panelAc('sol')">›</div><div class="mikKutu">
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3S9 3.34 9 5v6c0 1.66 1.34 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+</div><div class="ok sag" onclick="sayfaGec('kisiler')"><span class="bildirim" id="odaBildirim">0</span>‹</div><div class="kural">Oda Kuralı</div></div>
+<div class="mesajAlan" id="mesajAlan"></div>
+<button class="hediye"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0.35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1.45 1 1s-.45 1-1-.45-1-1.45-1 1-1zM9 4c.55 0 1.45 1 1s-.45 1-1-.45-1-1.45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 9 11 10.75l1.5-2 1.5 2L16.38 9 18 10.83 15.92 12H20v2z"/></svg></button>
+<div class="altBar"><button>😊</button><input id="yazi" placeholder="Mesaj..." onkeypress="if(event.key=='Enter')gonder()"><button>📷</button><button>📻</button><button class="gonder" onclick="gonder()">➤</button></div>
 </div>
 
-<div class="popup-overlay" id="popupOverlay">
-  <div class="popup-box" id="popupBox"></div>
+<!-- KİŞİLER SAYFASI -->
+<div class="sayfa" id="sayfaKisiler">
+<div class="kisiTab"><div class="tabKutu"><button class="tabBtn aktif" onclick="tabDegistir('herkes')">Herkes (<span id="odaKisiSayi">0</span>)</button><button class="tabBtn" onclick="tabDegistir('favori')">Favorilerim</button><button class="tabBtn" onclick="tabDegistir('arkadas')">Arkadaşlarım</button></div></div>
+<div class="arama"><span>🔍</span><input type="text" placeholder="Tüm kişilerde ara..." id="kisiAra" oninput="kisiFiltre()"></div>
+<div class="panelIcerik" id="kisiListesi"></div>
 </div>
 
-<!-- SOL PANEL - ODALAR -->
-<div class="panel-overlay" id="panelOverlay" onclick="closePanels()"></div>
-<div class="side-panel side-panel-left" id="leftPanel">
-  <div class="panel-header">
-    <i class="fas fa-heart"></i>
-    <h3>Odalar</h3>
-  </div>
-  <div class="panel-search">
-    <i class="fas fa-search"></i>
-    <input type="text" placeholder="Ara..." id="odaSearch">
-  </div>
-  <div class="panel-list" id="odaList"></div>
+<!-- MESAJLAR SAYFASI -->
+<div class="sayfa" id="sayfaMesajlar">
+<div style="padding:40px;text-align:center;color:#999">Mesajlar sayfası</div>
 </div>
 
-<!-- SAĞ PANEL - ODA KİŞİLERİ -->
-<div class="side-panel side-panel-right" id="rightPanel">
-  <div class="panel-header">
-    <i class="fas fa-arrow-left" onclick="closePanels()"></i>
-    <h3 id="odaKisiTitle">Oda kişileri (0)</h3>
-  </div>
-  <div class="panel-search">
-    <i class="fas fa-search"></i>
-    <input type="text" placeholder="Ara..." id="kisiSearch">
-  </div>
-  <div class="panel-list" id="kisiList"></div>
+<!-- ARAMA SAYFASI -->
+<div class="sayfa" id="sayfaArama">
+<div style="padding:40px;text-align:center;color:#999">Arama sayfası</div>
 </div>
 
-<div class="main-app" id="mainApp">
-<div class="topbar"><div class="topbar-title" onclick="goHome()">SesliHobi Loby</div><div class="topbar-icons"><i class="fas fa-user-friends" onclick="switchPage('users',this)"><span class="user-count" id="onlineCount">1</span></i><i class="fas fa-comment" onclick="switchPage('messages',this)"></i><i class="fas fa-phone" onclick="switchPage('calls',this)"></i><i class="fas fa-cog" onclick="switchPage('settings',this)"></i></div><div class="bar-line" id="barLine"></div></div>
-<div class="arrow-btn" id="leftArrow" onclick="openLeftPanel()"><i class="fas fa-chevron-left"></i><span class="arrow-badge" id="leftBadge" style="display:none">0</span></div>
-<div class="arrow-btn" id="rightArrow" onclick="openRightPanel()"><i class="fas fa-chevron-right"></i><span class="arrow-badge" id="rightBadge">3</span></div>
-<div class="content" id="content">
-<div class="page active" id="loby"><div class="mic-row"><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div></div><div class="welcome-text">Seslihobi AiLemize Hoşgeldiniz</div></div><div class="page" id="users"><div class="users-page"><div class="users-tabs"><div class="users-tab active" data-list="herkes">Herkes (1)</div><div class="users-tab" data-list="favoriler">Favorilerim (0)</div><div class="users-tab" data-list="arkadas">Arkadaşlarım (0)</div></div><div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Tüm kişilerde ara..." id="userSearch"></div><div class="user-list-container"><div class="user-list active" id="herkes-list"></div><div class="user-list" id="favoriler-list"></div><div class="user-list" id="arkadas-list"></div></div></div></div>
-<div class="page" id="messages"><div class="msg-search"><i class="fas fa-search"></i><input type="text" placeholder="Mesaj kişilerinde ara..."></div><div class="empty-inbox"><i class="fas fa-comment-dots"></i><p>Mesaj kutusu boş</p></div><div class="msg-info">Özel yazışma kayıtlarınız kendi cihazınızda depolanacak. Depolanmasını istemiyorsanız <i class="fas fa-cog"></i> sekmesinden `Özel Mesaj Geçmişi`ni kapatabilirsiniz.<br><br>Bu listedeki mesajlar cihazınızdan listelenir ve uzak sunucularda tutulmaz</div></div>
-<div class="page" id="calls">
-  <div class="calls-page">
-    <div class="calls-tabs">
-      <div class="calls-tab active" data-type="tumu">TÜMÜ</div>
-      <div class="calls-tab" data-type="cevapsiz">CEVAPSIZ</div>
-      <div class="calls-tab" data-type="giden">GİDEN</div>
-      <div class="calls-tab" data-type="gelen">GELEN</div>
-    </div>
-    <div class="calls-search"><i class="fas fa-search"></i><input type="text" placeholder="Tüm çağrılarda ara..."></div>
-    <div class="calls-list-container">
-      <div class="calls-list active" id="tumu-list">
-        <div class="empty-calls"><i class="fas fa-phone"></i><p>Aramalar listesi boş</p></div>
-        <div class="calls-info">Bu listedeki aramalar cihazınızdan listelenir ve uzak sunucularda tutulmaz</div>
-      </div>
-      <div class="calls-list" id="cevapsiz-list">
-        <div class="empty-calls"><i class="fas fa-phone-slash"></i><p>Cevapsız listesi boş</p></div>
-      </div>
-      <div class="calls-list" id="giden-list">
-        <div class="empty-calls"><i class="fas fa-phone-volume"></i><p>Giden listesi boş</p></div>
-      </div>
-      <div class="calls-list" id="gelen-list">
-        <div class="empty-calls"><i class="fas fa-phone-alt"></i><p>Gelen listesi boş</p></div>
-      </div>
-    </div>
-  </div>
-</div><div class="page" id="settings">
-  <div class="settings-page">
-    <div class="profile-card">
-      <img src="https://i.pravatar.cc/60?u=default" class="profile-avatar" id="settingsAvatar">
-      <div class="profile-info">
-        <div class="profile-name" id="settingsNick">Misafir</div>
-        <div class="profile-type">Misafir</div>
-        <div class="profile-status">Çevrimiçi</div>
-      </div>
-      <i class="fas fa-chevron-down profile-arrow"></i>
-    </div>
+<!-- AYARLAR SAYFASI -->
+<div class="sayfa" id="sayfaAyarlar">
+<div style="padding:40px;text-align:center;color:#999">Ayarlar sayfası</div>
+</div>
 
-    <div class="settings-section">
-      <div class="settings-item">
-        <i class="fas fa-globe"></i>
-        <div style="flex:1">
-          <div style="font-size:13px;color:#666;margin-bottom:4px">Dil tercihi</div>
-          <select id="langSelect" onchange="changeLang(this.value)" style="width:100%;border:none;background:transparent;font-size:15px;color:#000;outline:none;padding:4px 0">
-            <option value="tr">Türkçe</option>
-            <option value="en">English</option>
-          </select>
-        </div>
-        <i class="fas fa-chevron-down settings-arrow"></i>
-      </div>
-      <div class="settings-item">
-        <i class="fas fa-text-height"></i>
-        <div style="flex:1">
-          <div style="font-size:13px;color:#666;margin-bottom:4px">Sohbet yazı boyutu</div>
-          <select id="fontSizeSelect" onchange="changeFontSize(this.value)" style="width:100%;border:none;background:transparent;font-size:15px;color:#000;outline:none;padding:4px 0">
-            <option value="12">12</option>
-            <option value="14" selected>14</option>
-            <option value="16">16</option>
-            <option value="18">18
+<script>
+let nick=localStorage.nick;
+if(!nick||nick=="undefined"||nick=="null"){nick=prompt("Nick yaz:")||"Misafir";localStorage.nick=nick}
+let socket=io();let odaIndex=0;let kisiler=[];let tumKisiler=[];let odalar=[];let odaKisiSayi=0;let aktifTab='herkes';let aktifSayfa='sohbet';
+
+socket.emit('odaGir',{oda:odaIndex,nick});
+
+socket.on('toplamGuncelle',s=>{document.getElementById("kisiSayisi").innerText=s});
+
+socket.on('odaBilgi',d=>{
+  odalar=d.odalar;odaIndex=d.odaIndex;kisiler=d.kisiler||[];tumKisiler=[...kisiler];odaKisiSayi=d.odaKisi||0;
+  document.getElementById("odaAdi").innerText=odalar[odaIndex].ad;
+  sayiGuncelle();
+  if(d.girisMesaj)sistemMesaj(d.girisMesaj);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},100);
+});
+
+socket.on('kisiGirdi',d=>{
+  if(!tumKisiler.find(k=>k.ad==d.nick)){
+    tumKisiler.push({ad:d.nick,statu:"Üye"});
+    kisiler.push({ad:d.nick,statu:"Üye"});
+  }
+  odaKisiSayi=d.odaKisi;
+  sayiGuncelle();
+  sistemMesaj(d.nick+" odaya giriş yaptı");
+  kisiListele();
+});
+
+socket.on('kisiCikti',d=>{
+  tumKisiler=tumKisiler.filter(k=>k.ad!=d.nick);
+  kisiler=kisiler.filter(k=>k.ad!=d.nick);
+  odaKisiSayi=d.odaKisi;
+  sayiGuncelle();
+  sistemMesaj(d.nick+" odadan ayrıldı");
+  kisiListele();
+});
+
+socket.on('mesaj',d=>{
+  let benim=d.nick==nick;
+  let satir=document.createElement("div");
+  satir.className="msgSatir"+(benim?" benim":"");
+
+  let saat=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+
+  if(!benim){
+    let avatar=document.createElement("div");
+    avatar.className="msgAvatar";
+    avatar.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4 1.79-4 4 1.79 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    satir.appendChild(avatar);
+  }
+
+  let m=document.createElement("div");
+  m.className="msg "+(benim?"sag":"sol");
+  if(benim){
+    m.innerHTML=`<span class="msgText">${d.mesaj}</span><span class="msgSaat">${saat}</span>`;
+  }else{
+    m.innerHTML=`<span class="msgNick">${d.nick}</span><span class="msgText">${d.mesaj}</span><span class="msgSaat">${saat}</span>`;
+  }
+  satir.appendChild(m);
+
+  if(benim){
+    let avatar=document.createElement("div");
+    avatar.className="msgAvatar";
+    avatar.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    satir.appendChild(avatar);
+  }
+
+  document.getElementById("mesajAlan").appendChild(satir);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},50);
+});
+
+function sayiGuncelle(){
+  document.getElementById("odaKisiSayi").innerText=odaKisiSayi;
+  document.getElementById("odaBildirim").innerText=odaKisiSayi;
+  document.getElementById("odaBildirim").style.display="flex";
+  document.getElementById("kisiSayisi").innerText=odaKisiSayi;
+}
+
+function sayfaGec(s){
+  document.querySelectorAll('.sayfa').forEach(p=>p.classList.remove('aktif'));
+  document.querySelectorAll('.sag span').forEach(i=>i.classList.remove('aktif'));
+  aktifSayfa=s;
+  if(s=='sohbet')document.getElementById('sayfaSohbet').classList.add('aktif');
+  else if(s=='kisiler'){document.getElementById('sayfaKisiler').classList.add('aktif');document.getElementById('tabKisi').classList.add('aktif');kisiListele()}
+  else if(s=='mesajlar'){document.getElementById('sayfaMesajlar').classList.add('aktif');document.getElementById('tabMesaj').classList.add('aktif')}
+  else if(s=='arama'){document.getElementById('sayfaArama').classList.add('aktif');document.getElementById('tabAra').classList.add('aktif')}
+  else if(s=='ayarlar'){document.getElementById('sayfaAyarlar').classList.add('aktif');document.getElementById('tabAyar').classList.add('aktif')}
+}
+
+function panelAc(yon){
+  document.getElementById("panelSol").classList.remove("acik");
+  if(yon=="sol"){odaListele();document.getElementById("panelSol").classList.add("acik")}
+}
+function panelKapat(yon){document.getElementById("panel"+yon.charAt(0).toUpperCase()+yon.slice(1)).classList.remove("acik")}
+
+function tabDegistir(t){
+  aktifTab=t;
+  document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('aktif'));
+  event.target.classList.add('aktif');
+  kisiListele();
+}
+function kisiListele(){
+  let h="";
+  let liste=[];
+  if(aktifTab=='herkes') liste=tumKisiler;
+  else if(aktifTab=='favori') liste=[];
+  else liste=[];
+  liste.forEach(k=>{
+    h+=`<div class="kisiItem"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4 1.79-4 4 1.79 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><div class="kisiBilgi"><div class="kisiAd">${k.ad}</div><div class="kisiStatu">${k.statu}</div></div></div>`;
+  });
+  document.getElementById("kisiListesi").innerHTML=h||'<div style="padding:20px;text-align:center;color:#999">Kişi yok</div>';
+}
+function kisiFiltre(){let v=document.getElementById("kisiAra").value.toLowerCase();let f=tumKisiler.filter(k=>k.ad.toLowerCase().includes(v));let h="";f.forEach(k=>{h+=`<div class="kisiItem"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><div class="kisiBilgi"><div class="kisiAd">${k.ad}</div><div class="kisiStatu">${k.statu}</div></div>`});document.getElementById("kisiListesi").innerHTML=h}
+function odaListele(){let h="";odalar.forEach((o,i)=>{let badge=o.kisi>0?`<span class="odaBadge">${o.kisi}</span>`:'';let kilit=o.kilit?'<span class="kilit">🔒</span>':'';h+=`<div class="odaSatir ${i==odaIndex?'aktif':''}" onclick="odaGec(${i})"><span class="kalp">♡</span><span class="odaAd">${o.ad}</span>${kilit}${badge}<span class="okIkon">›</span></div>`});document.getElementById("odaListesi").innerHTML=h}
+function odaFiltre(){let v=document.getElementById("odaAra").value.toLowerCase();let f=odalar.filter(o=>o.ad.toLowerCase().includes(v));let h="";f.forEach((o,i)=>{let badge=o.kisi>0?`<span class="odaBadge">${o.kisi}</span>`:'';let kilit=o.kilit?'<span class="kilit">🔒</span>':'';h+=`<div class="odaSatir ${o.ad==odalar[odaIndex].ad?'aktif':''}" onclick="odaGec(${odalar.indexOf(o)})"><span class="kalp">♡</span><span class="odaAd">${o.ad}</span>${kilit}${badge}<span class="okIkon">›</span></div>`});document.getElementById("odaListesi").innerHTML=h}
+function odaGec(i){if(odalar[i].kilit){alert("Bu oda kilitli");return}socket.emit('odaDegistir',{oda:i});panelKapat('sol')}
+function sistemMesaj(m){
+  let satir=document.createElement("div");
+  satir.className="msgSatir";
+  satir.style.justifyContent="center";
+  let d=document.createElement("div");
+  d.className="msg sistem";
+  d.innerText="* "+m;
+  satir.appendChild(d);
+  document.getElementById("mesajAlan").appendChild(satir);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},50);
+}
+function gonder(){let t=document.getElementById("yazi");if(t.value.trim()){socket.emit('mesaj',{mesaj:t.value,nick});t.value="";document.getElementById("yazi").focus()}}
+</script></body></html>
+SON
+pm2 restart allcd /var/www/seslihobi/public && cat > sohbet.html << 'SON'
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SesliHobi</title><script src="/socket.io/socket.io.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#e8e0d8 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.05"><g fill="none" stroke="%23000" stroke-width="1.5"><rect x="30" y="30" width="50" height="35" rx="4"/><circle cx="120" cy="47" r="15"/><rect x="170" y="32" width="60" height="30" rx="3"/><path d="M60 110h80v50h-80z"/><circle cx="180" cy="135" r="20"/><rect x="230" y="120" width="50" height="35"/><path d="M35 200l25-20 25 20-25 20z"/><rect x="110" y="200" width="55" height="30" rx="4"/><circle cx="210" cy="215" r="22"/><rect x="30" y="270" width="45" height="25"/><circle cx="115" cy="282" r="14"/><path d="M160 260h70v40h-70z"/></g></svg>');height:100vh;display:flex;flex-direction:column;overflow:hidden}.bar{background:#2196F3;color:white;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;align-items:center;position:relative;flex-shrink:0;z-index:400}.bar::after{content:'';position:absolute;bottom:0;left:0;width:95px;height:3px;background:white;transition:all 0.3s}#odaAdi{cursor:pointer;padding:2px 4px;border-radius:4px}.sag{display:flex;gap:22px;align-items:center;font-size:24px}.sag span{cursor:pointer;opacity:0.7;position:relative;padding:4px;transition:all 0.2s}.sag span.aktif{opacity:1;border-bottom:3px solid white}.sayi{position:absolute;background:#fff;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;top:-4px;right:-8px;font-weight:bold;border:1px solid #2196F3}.sayfa{flex:1;display:none;flex-direction:column;overflow:hidden}.sayfa.aktif{display:flex}.kisiTab{background:white;padding:12px 16px;display:flex;justify-content:center;border-bottom:1px solid #eee}.tabKutu{display:flex;background:#e0e0e0;border-radius:25px;overflow:hidden;width:100%;max-width:360px}.tabBtn{flex:1;padding:10px 12px;border:none;background:transparent;font-size:15px;font-weight:600;color:#2196F3;cursor:pointer;white-space:nowrap}.tabBtn.aktif{background:#2196F3;color:white}.arama{padding:10px 16px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px}.arama input{flex:1;border:none;outline:none;font-size:15px;background:#f5f5f5;padding:10px 16px;border-radius:22px}.panelIcerik{flex:1;overflow-y:auto;background:white}.kisiItem{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #f0f0f0}.kisiItem:active{background:#f5f5f5}.avatar{width:48px;height:48px;border-radius:50%;background:#e3f2fd;margin-right:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.avatar svg{width:26px;height:26px;fill:#2196F3}.avatar img{width:100%;height:100%;object-fit:cover}.kisiBilgi{flex:1}.kisiAd{font-size:16px;font-weight:500;color:#212121}.kisiStatu{font-size:14px;color:#757575;margin-top:3px}.panelSol{position:fixed;left:-100%;top:0;width:75%;height:100%;background:#f5f5f5;transition:all 0.3s;z-index:500;box-shadow:2px 0 10px rgba(0,0,0,0.3)}.panelSol.acik{left:0}.panelBaslik{background:#2196F3;color:white;padding:12px 16px;font-size:18px;display:flex;align-items:center;gap:12px}.geriBtn{font-size:24px;cursor:pointer;font-weight:bold}.odaSatir{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;background:white}.odaSatir:active{background:#f0f0f0}.odaSatir.aktif.odaAd{color:#2196F3;font-weight:600}.kalp{font-size:22px;color:#bbb;margin-right:12px}.odaAd{flex:1;font-size:16px}.odaBadge{background:#2196F3;color:white;font-size:12px;padding:2px 7px;border-radius:4px;margin-right:8px;font-weight:bold;min-width:18px;text-align:center}.kilit{color:#2196F3;font-size:18px;margin-right:8px}.okIkon{color:#999;font-size:18px}.mikAlan{padding:16px 0 45px;position:relative;flex-shrink:0}.mikKutu{margin:0 4px;display:flex;justify-content:space-between;align-items:flex-start}.mikItem{display:flex;flex-direction:column;align-items:center;gap:3px;z-index:5}.mik{width:48px;height:48px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.3);cursor:pointer}.mik svg{width:22px;height:22px;fill:#2196F3}.mik.aktif{background:#4CAF50}.mik.aktif svg{fill:white}.mikYazi{font-size:10px;color:#666;font-weight:500}.ok{position:absolute;top:95px;width:40px;height:50px;background:white;display:flex;align-items:center;justify-content:center;font-size:24px;color:#2196F3;box-shadow:0 3px 8px rgba(0,0,0,0.3);cursor:pointer;font-weight:bold;z-index:40}.ok.sol{left:0;border-radius:0 25px 25px 0;padding-left:6px}.ok.sag{right:0;border-radius:25px 0 0 25px;padding-right:6px}.bildirim{position:absolute;top:-4px;right:-4px;background:#2196F3;color:white;font-size:10px;min-width:16px;height:16px;padding:0 4px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid white}.kural{background:white;padding:6px 18px;border-radius:18px;text-align:center;margin:35px auto 10px;width:130px;box-shadow:0 2px 5px rgba(0,0,0,0.15);font-size:13px}.mesajAlan{flex:1;padding:12px 8px 140px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;justify-content:flex-start}.msgSatir{display:flex;margin-bottom:12px;align-items:flex-end;gap:6px;padding:0 4px}.msgSatir.benim{justify-content:flex-end}.msgAvatar{width:36px;height:36px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.msgAvatar svg{width:20px;height:20px;fill:#2196F3}.msgAvatar img{width:100%;height:100%;object-fit:cover}.msg{max-width:75%;padding:7px 10px 18px 10px;border-radius:12px;font-size:15px;word-wrap:break-word;box-shadow:0 1px 2px rgba(0,0,0,0.15);position:relative;min-width:60px}.msg.sol{background:#f1f1f1;color:#000;border-bottom-left-radius:4px;margin-left:6px}.msg.sol::before{content:'';position:absolute;left:-6px;bottom:0;width:0;height:0;border-style:solid;border-width:0 6px 0;border-color:transparent #f1f1f1 transparent transparent}.msg.sag{background:#d9fdd3;color:#000;border-bottom-right-radius:4px;margin-right:6px}.msg.sag::after{content:'';position:absolute;right:-6px;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 6px 6px;border-color:transparent transparent #d9fdd3 transparent}.msgNick{font-size:13px;font-weight:600;margin-bottom:2px;color:#2196F3;display:block;width:100%}.msgText{line-height:1.4;padding-bottom:2px;display:block;width:100%}.msgSaat{position:absolute;bottom:4px;right:8px;font-size:11px;color:#7a7a}.msg.sag.msgSaat{color:#4a4a4a}.msg.sistem{align-self:center;background:#fff3cd;color:#856404;font-style:italic;max-width:90%;text-align:center;border-radius:12px;padding:6px 12px}.msg.sistem::before,.msg.sistem::after{display:none}.altBar{position:fixed;bottom:0;left:0;right:0;background:white;padding:8px 10px;display:flex;gap:8px;align-items:center;border-top:1px solid #ddd;z-index:100}.altBar input{flex:1;padding:11px 16px;border:none;border-radius:22px;background:#f5f5;font-size:15px;outline:none}.altBar button{width:36px;height:36px;border:none;background:none;font-size:24px;cursor:pointer;color:#666;display:flex;align-items:center;justify-content:center}.gonder{color:#2196F3!important;font-weight:bold}.hediye{position:fixed;bottom:78px;right:14px;width:54px;height:54px;background:#616161;border-radius:50%;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:50;display:flex;align-items:center;justify-content:center}</style></head><body><div class="bar"><span id="odaAdi" onclick="sayfaGec('sohbet')">Boş oda</span><div class="sag"><span id="tabKisi" onclick="sayfaGec('kisiler')">👥<span class="sayi" id="kisiSayisi">0</span></span><span id="tabMesaj" onclick="sayfaGec('mesajlar')">💬</span><span id="tabAra" onclick="sayfaGec('arama')">📞</span><span id="tabAyar" onclick="sayfaGec('ayarlar')">⚙️</span></div></div>
+
+<!-- SOHBET SAYFASI -->
+<div class="sayfa aktif" id="sayfaSohbet">
+<div class="panelSol" id="panelSol"><div class="panelBaslik"><span class="geriBtn" onclick="panelKapat('sol')">←</span><span style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">♡</span><span>Odalar</span></span></div><div class="arama"><span>🔍</span><input type="text" placeholder="Ara..." id="odaAra" oninput="odaFiltre()"></div><div class="panelIcerik" id="odaListesi"></div></div>
+<div class="mikAlan"><div class="ok sol" onclick="panelAc('sol')">›</div><div class="mikKutu">
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3S9 3.34 9 5v6c0 1.66 1.34 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+<div class="mikItem"><div class="mik" onclick="this.classList.toggle('aktif')"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg></div><div class="mikYazi">Mikrofon</div></div>
+</div><div class="ok sag" onclick="sayfaGec('kisiler')"><span class="bildirim" id="odaBildirim">0</span>‹</div><div class="kural">Oda Kuralı</div></div>
+<div class="mesajAlan" id="mesajAlan"></div>
+<button class="hediye"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0.35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1.45 1 1s-.45 1-1-.45-1-1.45-1 1-1zM9 4c.55 0 1.45 1 1s-.45 1-1-.45-1-1.45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 9 11 10.75l1.5-2 1.5 2L16.38 9 18 10.83 15.92 12H20v2z"/></svg></button>
+<div class="altBar"><button>😊</button><input id="yazi" placeholder="Mesaj..." onkeypress="if(event.key=='Enter')gonder()"><button>📷</button><button>📻</button><button class="gonder" onclick="gonder()">➤</button></div>
+</div>
+
+<!-- KİŞİLER SAYFASI -->
+<div class="sayfa" id="sayfaKisiler">
+<div class="kisiTab"><div class="tabKutu"><button class="tabBtn aktif" onclick="tabDegistir('herkes')">Herkes (<span id="odaKisiSayi">0</span>)</button><button class="tabBtn" onclick="tabDegistir('favori')">Favorilerim</button><button class="tabBtn" onclick="tabDegistir('arkadas')">Arkadaşlarım</button></div></div>
+<div class="arama"><span>🔍</span><input type="text" placeholder="Tüm kişilerde ara..." id="kisiAra" oninput="kisiFiltre()"></div>
+<div class="panelIcerik" id="kisiListesi"></div>
+</div>
+
+<!-- MESAJLAR SAYFASI -->
+<div class="sayfa" id="sayfaMesajlar">
+<div style="padding:40px;text-align:center;color:#999">Mesajlar sayfası</div>
+</div>
+
+<!-- ARAMA SAYFASI -->
+<div class="sayfa" id="sayfaArama">
+<div style="padding:40px;text-align:center;color:#999">Arama sayfası</div>
+</div>
+
+<!-- AYARLAR SAYFASI -->
+<div class="sayfa" id="sayfaAyarlar">
+<div style="padding:40px;text-align:center;color:#999">Ayarlar sayfası</div>
+</div>
+
+<script>
+let nick=localStorage.nick;
+if(!nick||nick=="undefined"||nick=="null"){nick=prompt("Nick yaz:")||"Misafir";localStorage.nick=nick}
+let socket=io();let odaIndex=0;let kisiler=[];let tumKisiler=[];let odalar=[];let odaKisiSayi=0;let aktifTab='herkes';let aktifSayfa='sohbet';
+
+socket.emit('odaGir',{oda:odaIndex,nick});
+
+socket.on('toplamGuncelle',s=>{document.getElementById("kisiSayisi").innerText=s});
+
+socket.on('odaBilgi',d=>{
+  odalar=d.odalar;odaIndex=d.odaIndex;kisiler=d.kisiler||[];tumKisiler=[...kisiler];odaKisiSayi=d.odaKisi||0;
+  document.getElementById("odaAdi").innerText=odalar[odaIndex].ad;
+  sayiGuncelle();
+  if(d.girisMesaj)sistemMesaj(d.girisMesaj);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},100);
+});
+
+socket.on('kisiGirdi',d=>{
+  if(!tumKisiler.find(k=>k.ad==d.nick)){
+    tumKisiler.push({ad:d.nick,statu:"Üye"});
+    kisiler.push({ad:d.nick,statu:"Üye"});
+  }
+  odaKisiSayi=d.odaKisi;
+  sayiGuncelle();
+  sistemMesaj(d.nick+" odaya giriş yaptı");
+  kisiListele();
+});
+
+socket.on('kisiCikti',d=>{
+  tumKisiler=tumKisiler.filter(k=>k.ad!=d.nick);
+  kisiler=kisiler.filter(k=>k.ad!=d.nick);
+  odaKisiSayi=d.odaKisi;
+  sayiGuncelle();
+  sistemMesaj(d.nick+" odadan ayrıldı");
+  kisiListele();
+});
+
+socket.on('mesaj',d=>{
+  let benim=d.nick==nick;
+  let satir=document.createElement("div");
+  satir.className="msgSatir"+(benim?" benim":"");
+
+  let saat=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+
+  if(!benim){
+    let avatar=document.createElement("div");
+    avatar.className="msgAvatar";
+    avatar.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4 1.79-4 4 1.79 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    satir.appendChild(avatar);
+  }
+
+  let m=document.createElement("div");
+  m.className="msg "+(benim?"sag":"sol");
+  if(benim){
+    m.innerHTML=`<span class="msgText">${d.mesaj}</span><span class="msgSaat">${saat}</span>`;
+  }else{
+    m.innerHTML=`<span class="msgNick">${d.nick}</span><span class="msgText">${d.mesaj}</span><span class="msgSaat">${saat}</span>`;
+  }
+  satir.appendChild(m);
+
+  if(benim){
+    let avatar=document.createElement("div");
+    avatar.className="msgAvatar";
+    avatar.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    satir.appendChild(avatar);
+  }
+
+  document.getElementById("mesajAlan").appendChild(satir);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},50);
+});
+
+function sayiGuncelle(){
+  document.getElementById("odaKisiSayi").innerText=odaKisiSayi;
+  document.getElementById("odaBildirim").innerText=odaKisiSayi;
+  document.getElementById("odaBildirim").style.display="flex";
+  document.getElementById("kisiSayisi").innerText=odaKisiSayi;
+}
+
+function sayfaGec(s){
+  document.querySelectorAll('.sayfa').forEach(p=>p.classList.remove('aktif'));
+  document.querySelectorAll('.sag span').forEach(i=>i.classList.remove('aktif'));
+  aktifSayfa=s;
+  if(s=='sohbet')document.getElementById('sayfaSohbet').classList.add('aktif');
+  else if(s=='kisiler'){document.getElementById('sayfaKisiler').classList.add('aktif');document.getElementById('tabKisi').classList.add('aktif');kisiListele()}
+  else if(s=='mesajlar'){document.getElementById('sayfaMesajlar').classList.add('aktif');document.getElementById('tabMesaj').classList.add('aktif')}
+  else if(s=='arama'){document.getElementById('sayfaArama').classList.add('aktif');document.getElementById('tabAra').classList.add('aktif')}
+  else if(s=='ayarlar'){document.getElementById('sayfaAyarlar').classList.add('aktif');document.getElementById('tabAyar').classList.add('aktif')}
+}
+
+function panelAc(yon){
+  document.getElementById("panelSol").classList.remove("acik");
+  if(yon=="sol"){odaListele();document.getElementById("panelSol").classList.add("acik")}
+}
+function panelKapat(yon){document.getElementById("panel"+yon.charAt(0).toUpperCase()+yon.slice(1)).classList.remove("acik")}
+
+function tabDegistir(t){
+  aktifTab=t;
+  document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('aktif'));
+  event.target.classList.add('aktif');
+  kisiListele();
+}
+function kisiListele(){
+  let h="";
+  let liste=[];
+  if(aktifTab=='herkes') liste=tumKisiler;
+  else if(aktifTab=='favori') liste=[];
+  else liste=[];
+  liste.forEach(k=>{
+    h+=`<div class="kisiItem"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4 1.79-4 4 1.79 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><div class="kisiBilgi"><div class="kisiAd">${k.ad}</div><div class="kisiStatu">${k.statu}</div></div></div>`;
+  });
+  document.getElementById("kisiListesi").innerHTML=h||'<div style="padding:20px;text-align:center;color:#999">Kişi yok</div>';
+}
+function kisiFiltre(){let v=document.getElementById("kisiAra").value.toLowerCase();let f=tumKisiler.filter(k=>k.ad.toLowerCase().includes(v));let h="";f.forEach(k=>{h+=`<div class="kisiItem"><div class="avatar"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><div class="kisiBilgi"><div class="kisiAd">${k.ad}</div><div class="kisiStatu">${k.statu}</div></div>`});document.getElementById("kisiListesi").innerHTML=h}
+function odaListele(){let h="";odalar.forEach((o,i)=>{let badge=o.kisi>0?`<span class="odaBadge">${o.kisi}</span>`:'';let kilit=o.kilit?'<span class="kilit">🔒</span>':'';h+=`<div class="odaSatir ${i==odaIndex?'aktif':''}" onclick="odaGec(${i})"><span class="kalp">♡</span><span class="odaAd">${o.ad}</span>${kilit}${badge}<span class="okIkon">›</span></div>`});document.getElementById("odaListesi").innerHTML=h}
+function odaFiltre(){let v=document.getElementById("odaAra").value.toLowerCase();let f=odalar.filter(o=>o.ad.toLowerCase().includes(v));let h="";f.forEach((o,i)=>{let badge=o.kisi>0?`<span class="odaBadge">${o.kisi}</span>`:'';let kilit=o.kilit?'<span class="kilit">🔒</span>':'';h+=`<div class="odaSatir ${o.ad==odalar[odaIndex].ad?'aktif':''}" onclick="odaGec(${odalar.indexOf(o)})"><span class="kalp">♡</span><span class="odaAd">${o.ad}</span>${kilit}${badge}<span class="okIkon">›</span></div>`});document.getElementById("odaListesi").innerHTML=h}
+function odaGec(i){if(odalar[i].kilit){alert("Bu oda kilitli");return}socket.emit('odaDegistir',{oda:i});panelKapat('sol')}
+function sistemMesaj(m){
+  let satir=document.createElement("div");
+  satir.className="msgSatir";
+  satir.style.justifyContent="center";
+  let d=document.createElement("div");
+  d.className="msg sistem";
+  d.innerText="* "+m;
+  satir.appendChild(d);
+  document.getElementById("mesajAlan").appendChild(satir);
+  setTimeout(()=>{document.getElementById("mesajAlan").scrollTop=9e9},50);
+}
+function gonder(){let t=document.getElementById("yazi");if(t.value.trim()){socket.emit('mesaj',{mesaj:t.value,nick});t.value="";document.getElementById("yazi").focus()}}
+</script></body></html>
+SON
+pm2 restart all
