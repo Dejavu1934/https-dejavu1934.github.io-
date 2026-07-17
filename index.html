@@ -5,79 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dejavu Chat</title>
 <style>
-body{margin:0;font-family:Arial;background:#f5f5f0}
-#login{display:flex;justify-content:center;align-items:center;height:100vh}
-.box{background:#fff;padding:25px;border-radius:20px;width:90%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
-h2{color:#0099ff;text-align:center}
-.input-box{display:flex;border:1px solid #ddd;border-radius:10px;margin-bottom:15px}
-.input-box input{border:none;flex:1;padding:12px;outline:none}
-.input-box button{background:#0099ff;color:#fff;border:none;border-radius:8px;padding:10px}
-.gender{display:flex;gap:10px;margin:15px 0}
-.gender button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:16px}
-.gender button.active{background:#0099ff;color:#fff;border-color:#0099ff}
-.connect{width:100%;padding:15px;border:none;border-radius:15px;background:linear-gradient(#ffdd00,#ffb700);font-size:18px;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f5f5f0}
 
-#chat{display:none;height:100vh;background:#f5f5f0}
-header{background:#0099ff;color:#fff;padding:12px;display:flex;justify-content:space-between;font-weight:bold}
-.mic-row{display:flex;justify-content:space-around;padding:15px 0;background:#fff}
-.mic{width:60px;height:60px;background:#f0f0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
-.mic-label{text-align:center;font-size:12px;color:#555;margin-top:5px}
-#messages{padding:15px;text-align:center}
-.badge{background:#fff;border-radius:20px;padding:8px 15px;display:inline-block;margin:5px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
-#bottom{position:fixed;bottom:0;width:100%;background:#fff;display:flex;align-items:center;padding:8px;border-top:1px solid #ddd}
-#bottom input{flex:1;border:none;outline:none;padding:10px;font-size:16px}
+/* GİRİŞ */
+#login{display:flex;justify-content:center;align-items:center;height:100vh}
+.box{background:#fff;padding:25px;border-radius:20px;width:90%;max-width:400px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.box h2{color:#0099ff;text-align:center;margin-bottom:20px}
+.input-wrap{display:flex;border:1px solid #ddd;border-radius:10px;overflow:hidden;margin-bottom:15px}
+.input-wrap input{flex:1;border:none;padding:12px;outline:none}
+.input-wrap button{background:#0099ff;color:#fff;border:none;padding:0 15px}
+.gender{display:flex;gap:10px;margin-bottom:15px}
+.gender button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.gender button.active{background:#0099ff;color:#fff;border-color:#0099ff}
+.connect{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(#ffdd00,#ffb700);font-size:18px;font-weight:bold}
+
+/* LOBİ */
+#chat{display:none;height:100vh;background:#f5f5f0 url('https://i.imgur.com/qw5bWzN.png') repeat;position:relative}
+.topbar{background:#0099ff;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.topbar .left{font-size:16px}
+.topbar .right{display:flex;gap:15px;align-items:center;font-size:20px}
+.badge{background:#fff;color:#0099ff;border-radius:50%;font-size:12px;padding:2px 6px;margin-left:-8px;margin-top:-10px}
+
+.mic-area{display:flex;justify-content:space-around;padding:20px 0;position:relative}
+.arrow{position:absolute;top:35px;width:40px;height:40px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0099ff;box-shadow:0 2px 5px rgba(0,0,0,0.2);z-index:10}
+.arrow.left{left:5px}
+.arrow.right{right:5px}
+.arrow .notif{position:absolute;top:-5px;right:-5px;background:#0099ff;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;display:flex;align-items:center;justify-content:center}
+.mic-box{text-align:center}
+.mic{width:65px;height:65px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#0099ff;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.mic-box span{font-size:12px;color:#666;margin-top:5px;display:block}
+
+.center-msg{text-align:center;margin:10px 0}
+.badge-msg{background:#fff;border-radius:20px;padding:8px 18px;display:inline-block;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+
+.bottom-bar{position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:1px solid #ddd;display:flex;align-items:center;padding:8px 10px}
+.bottom-bar input{flex:1;border:none;outline:none;padding:10px;font-size:16px}
+.bottom-bar button{background:none;border:none;font-size:22px;padding:0 6px;color:#666}
+
+.float-btn{position:fixed;bottom:70px;right:15px;width:50px;height:50px;background:#666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px}
 </style>
 </head>
 <body>
 
-<!-- GİRİŞ EKRANI -->
+<!-- GİRİŞ -->
 <div id="login">
 <div class="box">
 <h2>Dejavu Chat</h2>
-<div class="input-box">
+<div class="input-wrap">
 <input type="text" id="nick" placeholder="Rumuz...">
 <button>DC</button>
 </div>
 <div class="gender">
-<button onclick="setGender(this,'Erkek')">Erkek</button>
-<button onclick="setGender(this,'Bayan')">Kadın</button>
+<button onclick="setGender('Erkek')" id="erkek">Erkek</button>
+<button onclick="setGender('Bayan')" id="bayan">Kadın</button>
 </div>
 <button class="connect" onclick="enterChat()">Bağlan!</button>
 </div>
 </div>
 
-<!-- İÇ KISIM -->
+<!-- LOBİ -->
 <div id="chat">
-<header>
-<span>Dejavu Chat Lobi</span>
-<span>👤1 💬 📞 ⚙️</span>
-</header>
-
-<div class="mic-row">
-<div><div class="mic">🎤</div><div class="mic-label">Mikrofon</div></div>
-<div><div class="mic">🎤</div><div class="mic-label">Mikrofon</div></div>
-<div><div class="mic">🎤</div><div class="mic-label">Mikrofon</div></div>
-<div><div class="mic">🎤</div><div class="mic-label">Mikrofon</div></div>
-<div><div class="mic">🎤</div><div class="mic-label">Mikrofon</div></div>
+<div class="topbar">
+<span class="left">Dejavu Chat Lobi</span>
+<div class="right">👥<span class="badge">1</span> 💬 📞 ⚙️</div>
 </div>
 
-<div id="messages">
-<div class="badge">Oda Kuralı</div><br>
-<div class="badge" id="girisyapti"></div>
+<div class="mic-area">
+<div class="arrow left">›</div>
+<div class="arrow right">‹<div class="notif">1</div></div>
+  
+<div class="mic-box"><div class="mic">🎤</div><span>Mikrofon</span></div>
+<div class="mic-box"><div class="mic">🎤</div><span>Mikrofon</span></div>
+<div class="mic-box"><div class="mic">🎤</div><span>Mikrofon</span></div>
+<div class="mic-box"><div class="mic">🎤</div><span>Mikrofon</span></div>
+<div class="mic-box"><div class="mic">🎤</div><span>Mikrofon</span></div>
 </div>
 
-<div id="bottom">
+<div class="center-msg"><div class="badge-msg">Oda Kuralı</div></div>
+<div class="center-msg"><div class="badge-msg" id="girisyapti"></div></div>
+
+<div class="bottom-bar">
 <button>😊</button>
-<input type="text" placeholder="Mesaj...">
+<input type="text" id="msg" placeholder="Mesaj...">
 <button>🎤</button>
 <button>📷</button>
 <button>⬆️</button>
 </div>
+
+<div class="float-btn">💼</div>
 </div>
 
 <script>
 let gender="";
-function setGender(btn,g){gender=g;document.querySelectorAll('.gender button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function setGender(g){
+gender=g;
+document.getElementById('erkek').classList.remove('active');
+document.getElementById('bayan').classList.remove('active');
+document.getElementById(g=='Erkek'?'erkek':'bayan').classList.add('active')
+}
 function enterChat(){
 let nick=document.getElementById('nick').value;
 if(nick==""||gender==""){alert("Rumuz ve Cinsiyet seç!");return}
