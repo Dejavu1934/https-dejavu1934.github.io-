@@ -2,114 +2,143 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dejavu Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2196F3" id="themeColor">
+<title>𝐒𝐞𝐬𝐥𝐢𝐡𝐨𝐛𝐢</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f5f5f0}
-
-/* GİRİŞ */
-#login{display:flex;justify-content:center;align-items:center;height:100vh;background:#f5f5f0}
-.box{background:#fff;padding:25px;border-radius:20px;width:90%;max-width:400px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-.box h2{color:#0099ff;text-align:center;margin-bottom:20px;font-size:22px}
-.input-wrap{display:flex;border:1px solid #ddd;border-radius:10px;overflow:hidden;margin-bottom:15px}
-.input-wrap input{flex:1;border:none;padding:12px;outline:none;font-size:16px}
-.input-wrap button{background:#0099ff;color:#fff;border:none;padding:0 15px;font-weight:bold}
-.gender{display:flex;gap:10px;margin-bottom:15px}
-.gender button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:16px}
-.gender button.active{background:#0099ff;color:#fff;border-color:#0099ff}
-.connect{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(#ffdd00,#ffb700);font-size:18px;font-weight:bold;cursor:pointer}
-
-/* LOBİ */
-#chat{display:none;height:100vh;background:#f5f5f0;position:relative}
-.topbar{background:#0099ff;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:16px}
-.topbar .right{display:flex;gap:15px;align-items:center;font-size:20px}
-.badge{background:#fff;color:#0099ff;border-radius:50%;font-size:12px;padding:2px 6px;margin-left:-8px;margin-top:-10px}
-
-.mic-area{display:flex;justify-content:space-around;padding:20px 0;position:relative;margin-top:10px}
-.arrow{position:absolute;top:35px;width:40px;height:40px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#0099ff;box-shadow:0 2px 5px rgba(0,0,0,0.2);z-index:10;font-weight:bold}
-.arrow.left{left:5px}
-.arrow.right{right:5px}
-.arrow .notif{position:absolute;top:-5px;right:-5px;background:#0099ff;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;display:flex;align-items:center;justify-content:center}
-.mic-box{text-align:center}
-.mic{width:65px;height:65px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#0099ff;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
-.mic-box span{font-size:12px;color:#666;margin-top:5px;display:block}
-
-.center-msg{text-align:center;margin:15px 0}
-.badge-msg{background:#fff;border-radius:20px;padding:8px 18px;display:inline-block;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
-
-.bottom-bar{position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:1px solid #ddd;display:flex;align-items:center;padding:8px 10px}
-.bottom-bar input{flex:1;border:none;outline:none;padding:10px;font-size:16px}
-.bottom-bar button{background:none;border:none;font-size:22px;padding:0 6px;color:#666}
-
-.float-btn{position:fixed;bottom:70px;right:15px;width:50px;height:50px;background:#666;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{font-family:Arial,sans-serif;background:#e8e2d5;height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+.login-page{display:flex;align-items:flex-start;justify-content:center;height:100vh;background:#e8e2d5;padding-top:80px}.login-box{background:white;padding:0;width:90%;max-width:320px;box-shadow:0 4px 15px rgba(0,0,0,0.2);border-radius:3px}.login-header{text-align:center;padding:18px 0 13px 0;border-bottom:1px solid #eee;font-size:20px;color:#555;font-weight:500}.login-content{padding:18px}.input-group{position:relative;margin-bottom:12px;border:1px solid #ccc;border-radius:3px;background:#f9f9f9;display:flex;align-items:center;height:44px}.input-group i{color:#999;margin:0 12px;font-size:18px}.input-group input{flex:1;border:none;background:transparent;padding:12px 8px 12px 0;font-size:15px;outline:none}.sh-logo{width:22px;height:22px;background:#2196F3;color:white;border-radius:2px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:10px;margin-right:10px;flex-shrink:0}.gender-group{display:flex;gap:0;margin-bottom:12px;border:1px solid #ccc;border-radius:3px;overflow:hidden;height:38px}.gender-btn{flex:1;padding:8px;border:none;background:#f9f9f9;font-size:14px;cursor:pointer;color:#666}.gender-btn.active{background:#e0e0e0;color:#333;font-weight:500}.gender-btn:first-child{border-right:1px solid #ccc}.connect-btn{width:100%;padding:11px;background:linear-gradient(to bottom,#ffcc33,#ffaa00);border:1px solid #e69500;border-radius:25px;font-size:16px;font-weight:bold;color:#5a3d00;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,0.2);margin-bottom:12px}.connect-btn:active{background:linear-gradient(to bottom,#ffaa00,#ff9900)}.login-footer{display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;font-size:13px;color:#666}.login-footer span{cursor:pointer}.login-footer span:active{color:#2196F3}
+.popup-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:2000;align-items:center;justify-content:center}.popup-overlay.show{display:flex}.popup-box{background:white;padding:20px;border-radius:8px;width:80%;max-width:300px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.3)}.popup-box h3{margin-bottom:15px;color:#2196F3;font-size:18px}.popup-box p{margin-bottom:15px;color:#333;font-size:15px;line-height:1.6}.popup-close{padding:8px 25px;background:#2196F3;color:white;border:none;border-radius:5px;font-size:15px;cursor:pointer}.loader{border:3px solid #f3f3f3;border-top:3px solid #4CAF50;border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:0 auto 15px auto}@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.main-app{display:none;height:100%;flex-direction:column}.main-app.show{display:flex}
+.topbar{background:#2196F3;color:white;display:flex;align-items:center;padding:15px 15px 12px 15px;padding-top:calc(env(safe-area-inset-top,0px) + 15px);position:fixed;top:0;left:0;right:0;z-index:1000;height:60px}.topbar-title{font-size:18px;font-weight:bold;flex:1;cursor:pointer}.topbar-icons{display:flex;gap:18px}.topbar-icons i{font-size:20px;position:relative;cursor:pointer}.user-count{position:absolute;top:-5px;right:-8px;background:white;color:#2196F3;font-size:11px;border-radius:10px;padding:1px 5px;font-weight:bold}.bar-line{position:absolute;bottom:0;left:0;height:3px;background:white;width:120px;transition:.3s}.content{flex:1;overflow-y:auto;padding:60px 0 0 0;position:relative;transition:padding.3s;background:white}.content.loby-active{padding:60px 0 65px 0}.page{display:none}.page.active{display:block}.mic-row{display:flex;justify-content:space-around;margin:20px 10px}.mic-btn{width:60px;height:60px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.2)}.mic-btn i{color:#2196F3;font-size:24px}.welcome-text{background:white;text-align:center;padding:8px;border-radius:20px;margin:0 50px;font-size:14px}
+/* OKLAR GÜNCEL */
+.arrow-btn{position:fixed;top:50%;transform:translateY(-50%);width:45px;height:45px;background:white;border-radius:50%;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;z-index:900}.arrow-btn.show{display:flex}#leftArrow{left:0;border-radius:0 50% 50% 0}#rightArrow{right:0;border-radius:50% 0 0 50%}.arrow-btn i{color:#2196F3;font-size:20px}.arrow-badge{position:absolute;top:-2px;background:#f44336;color:white;font-size:10px;border-radius:10px;padding:2px 5px;font-weight:bold;min-width:16px;text-align:center}#leftArrow .arrow-badge{right:-2px}#rightArrow .arrow-badge{left:-2px}
+/* YAN PANELLER YENİ */
+.side-panel{position:fixed;top:0;height:100%;width:65%;background:white;z-index:1500;box-shadow:0 0 20px rgba(0,0,0,0.3);transition:transform .3s ease;overflow-y:auto;display:flex;flex-direction:column}.side-panel-left{left:0;transform:translateX(-100%)}.side-panel-left.show{transform:translateX(0)}.side-panel-right{right:0;transform:translateX(100%)}.side-panel-right.show{transform:translateX(0)}.panel-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:1499;display:none}.panel-overlay.show{display:block}.panel-header{background:#2196F3;color:white;padding:15px;padding-top:calc(env(safe-area-inset-top,0px) + 15px);display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:10}.panel-header i{font-size:22px;cursor:pointer}.panel-header h3{flex:1;font-size:18px;font-weight:500}.panel-search{display:flex;align-items:center;background:white;padding:12px 15px;gap:10px;border-bottom:1px solid #eee}.panel-search i{color:#999;font-size:18px}.panel-search input{border:none;outline:none;flex:1;font-size:15px}.panel-list{flex:1;overflow-y:auto}.panel-item{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #f0f0f0;gap:12px;cursor:pointer}.panel-item:active{background:#f5f5f5}.panel-item-avatar{width:40px;height:40px;border-radius:50%;background:#ddd;flex-shrink:0;object-fit:cover}.panel-item-info{flex:1}.panel-item-name{font-size:15px;color:#000;margin-bottom:2px}.panel-item-desc{font-size:13px;color:#666}.panel-item-badge{background:#2196F3;color:white;font-size:12px;border-radius:3px;padding:2px 8px;font-weight:500}.panel-item i.fa-heart{color:#ddd;font-size:18px}.panel-item i.fa-lock{color:#999;font-size:16px}.panel-item i.fa-chevron-right{color:#999;font-size:14px}
+.keyboard{background:white;display:none;align-items:center;padding:8px 8px 8px 10px;gap:12px;border-top:1px solid #ddd;position:fixed;bottom:0;left:0;right:0;z-index:1000;height:55px}.keyboard.show{display:flex}.keyboard i{font-size:21px;color:#666;cursor:pointer;flex-shrink:0}.keyboard input{flex:1;border:none;background:#f1f1f1;padding:10px 15px;border-radius:25px;outline:none;min-width:0}.popup-menu{position:fixed;bottom:60px;right:10px;background:white;border-radius:8px;width:250px;box-shadow:0 -2px 10px rgba(0,0,0,0.2);display:none;z-index:1100}.popup-menu.show{display:block}.menu-item{display:flex;align-items:center;padding:15px;border-bottom:1px solid #eee;gap:15px}.menu-item i{width:20px;color:#666}.switch{margin-left:auto}
+.users-page{background:white;min-height:100%}.users-tabs{display:flex;background:white;border-radius:20px;margin:5px 15px 0 15px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.1);height:36px}.users-tab{flex:1;text-align:center;padding:8px 0;font-size:14px;font-weight:500;cursor:pointer;background:white;color:#2196F3;line-height:20px}.users-tab.active{background:#2196F3;color:white}.search-box{display:flex;align-items:center;background:white;margin:8px 15px 0 15px;padding:10px 0;gap:10px;border-bottom:1px solid #ccc}.search-box i{color:#999;font-size:18px}.search-box input{border:none;outline:none;flex:1;font-size:15px;color:#666}.user-list-container{background:white}.user-list{display:none}.user-list.active{display:block}.user-item{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #ccc;position:relative;background:white}.user-avatar{width:45px;height:45px;border-radius:50%;background:#ddd;margin-right:12px;flex-shrink:0;object-fit:cover}.user-info{flex:1;min-width:0;padding-right:30px}.user-name{font-size:16px;font-weight:500;margin-bottom:2px;color:#000}.user-desc{font-size:14px;color:#666;margin-bottom:2px}.user-status{font-size:13px;color:#4CAF50;font-weight:500}.user-device-badge{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:16px;color:#999}
+.calls-page{background:white;min-height:100%}.calls-tabs{display:flex;background:white;border-radius:20px;margin:5px 15px 0 15px;overflow:hidden;border:1px solid #2196F3;height:36px}.calls-tab{flex:1;text-align:center;padding:8px 0;font-size:14px;font-weight:500;cursor:pointer;background:white;color:#2196F3;border-right:1px solid #2196F3;line-height:20px}.calls-tab:last-child{border-right:none}.calls-tab.active{background:#2196F3;color:white;border-radius:20px}.calls-search{display:flex;align-items:center;background:white;margin:8px 15px 0 15px;padding:10px 0;gap:10px;border-bottom:1px solid #ccc}.calls-search i{color:#999;font-size:18px}.calls-search input{border:none;outline:none;flex:1;font-size:15px;color:#666}.calls-list-container{background:white}.calls-list{display:none}.calls-list.active{display:block}.empty-calls{text-align:center;padding:60px 30px 30px}.empty-calls i{font-size:70px;color:#ddd;margin-bottom:15px}.empty-calls p{font-size:16px;color:#999;margin-bottom:40px}.calls-info{padding:0 30px;text-align:center;color:#999;font-size:14px;line-height:1.6}
+.msg-search{display:flex;align-items:center;background:white;padding:12px 15px;gap:10px;border-bottom:1px solid #eee}.msg-search i{color:#999;font-size:18px}.msg-search input{border:none;outline:none;flex:1;font-size:15px;color:#666}.empty-inbox{text-align:center;padding:60px 30px 30px 30px}.empty-inbox i{font-size:70px;color:#ddd;margin-bottom:15px}.empty-inbox p{font-size:16px;color:#999;margin-bottom:40px}.msg-info{padding:0 30px;text-align:center;color:#999;font-size:14px;line-height:1.6}.msg-info i{color:#999}
+.settings-page{background:#f5f5f5;min-height:100%;padding-bottom:20px}.profile-card{display:flex;align-items:center;padding:15px;background:white;border-bottom:1px solid #e0e0e0;margin-bottom:8px}.profile-avatar{width:60px;height:60px;border-radius:3px;background:#ddd;margin-right:12px;object-fit:cover;border:1px solid #ccc}.profile-info{flex:1}.profile-name{font-size:16px;font-weight:500;color:#000;margin-bottom:3px}.profile-type{font-size:14px;color:#666;margin-bottom:3px}.profile-status{font-size:14px;color:#4CAF50}.profile-arrow{color:#999;font-size:18px}.settings-section{background:white;margin-bottom:8px}.settings-item{display:flex;align-items:center;padding:14px 15px;border-bottom:1px solid #f0f0f0;gap:12px}.settings-item:last-child{border-bottom:none}.settings-item i{width:22px;color:#666;font-size:18px;text-align:center}.settings-label{flex:1;font-size:15px;color:#333}.settings-checkbox{width:22px;height:22px;border:2px solid #999;border-radius:3px;cursor:pointer;position:relative}.settings-checkbox.checked{background:#2196F3;border-color:#2196F3}.settings-checkbox.checked::after{content:'✓';position:absolute;top:-2px;left:3px;color:white;font-size:16px;font-weight:bold}.settings-header{padding:12px 15px;background:#f5f5f5;font-size:13px;color:#666;font-weight:500;text-transform:uppercase}.theme-colors{display:flex;gap:10px;padding:12px 15px;justify-content:space-between}.theme-color{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;flex-shrink:0}.theme-color.active{border-color:#333;border-width:3px}.theme-red{background:#f44336}.theme-pink{background:#e91e63}.theme-blue{background:#2196F3}.theme-green{background:#4CAF50}.theme-orange{background:#ff9800}.theme-gray{background:#9e9e9e}.theme-black{background:#000}.toggle-switch{width:48px;height:26px;background:#ccc;border-radius:13px;position:relative;cursor:pointer;transition:.3s}.toggle-switch.active{background:#4CAF50}.toggle-switch::after{content:'';position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:2px;left:2px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}.toggle-switch.active::after{left:24px}.settings-arrow{color:#999;font-size:16px}.settings-danger{color:#f44336!important}
 </style>
 </head>
-<body>
-
-<!-- GİRİŞ -->
-<div id="login">
-<div class="box">
-<h2>Dejavu Chat</h2>
-<div class="input-wrap">
-<input type="text" id="nick" placeholder="Rumuz...">
-<button>DC</button>
-</div>
-<div class="gender">
-<button onclick="setGender('Erkek')" id="erkek">Erkek</button>
-<button onclick="setGender('Bayan')" id="bayan">Kadın</button>
-</div>
-<button class="connect" onclick="enterChat()">Bağlan!</button>
-</div>
-</div>
-
-<!-- LOBİ -->
-<div id="chat">
-<div class="topbar">
-<span>Dejavu Chat Lobi</span>
-<div class="right">👥<span class="badge">1</span> 💬 📞 ⚙️</div>
+<body><div class="login-page" id="loginPage">
+  <div class="login-box">
+    <div class="login-header">𝐒𝐞𝐬𝐥𝐢𝐡𝐨𝐛𝐢</div>
+    <div class="login-content">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="nickInput" placeholder="Rumuz...">
+        <div class="sh-logo">SH</div>
+      </div>
+      <div class="gender-group">
+        <button class="gender-btn active" data-gender="erkek">Erkek</button>
+        <button class="gender-btn" data-gender="kadin">Kadın</button>
+      </div>
+      <button class="connect-btn" onclick="baglan()">Bağlan!</button>
+    </div>
+    <div class="login-footer">
+      <span onclick="showPopup('gizlilik')">Gizlilik</span>
+      <span onclick="showPopup('sahip')">Site Sahibi</span>
+      <span onclick="showPopup('kurallar')">Kurallar</span>
+    </div>
+  </div>
 </div>
 
-<div class="mic-area">
-<div class="arrow left">›</div>
-<div class="arrow right">‹<div class="notif">1</div></div>
-  
-<div class="mic-box"><div class="mic">🎙️</div><span>Mikrofon</span></div>
-<div class="mic-box"><div class="mic">🎙️</div><span>Mikrofon</span></div>
-<div class="mic-box"><div class="mic">🎙️</div><span>Mikrofon</span></div>
-<div class="mic-box"><div class="mic">🎙️</div><span>Mikrofon</span></div>
-<div class="mic-box"><div class="mic">🎙️</div><span>Mikrofon</span></div>
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-box" id="popupBox"></div>
 </div>
 
-<div class="center-msg"><div class="badge-msg">Oda Kuralı</div></div>
-<div class="center-msg"><div class="badge-msg" id="girisyapti"></div></div>
-
-<div class="bottom-bar">
-<button>😊</button>
-<input type="text" id="msg" placeholder="Mesaj...">
-<button>🎙️</button>
-<button>📷</button>
-<button>⬆️</button>
+<!-- SOL PANEL - ODALAR -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanels()"></div>
+<div class="side-panel side-panel-left" id="leftPanel">
+  <div class="panel-header">
+    <i class="fas fa-heart"></i>
+    <h3>Odalar</h3>
+  </div>
+  <div class="panel-search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Ara..." id="odaSearch">
+  </div>
+  <div class="panel-list" id="odaList"></div>
 </div>
 
-<div class="float-btn">💼</div>
+<!-- SAĞ PANEL - ODA KİŞİLERİ -->
+<div class="side-panel side-panel-right" id="rightPanel">
+  <div class="panel-header">
+    <i class="fas fa-arrow-left" onclick="closePanels()"></i>
+    <h3 id="odaKisiTitle">Oda kişileri (0)</h3>
+  </div>
+  <div class="panel-search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Ara..." id="kisiSearch">
+  </div>
+  <div class="panel-list" id="kisiList"></div>
 </div>
 
-<script>
-let gender="";
-function setGender(g){
-gender=g;
-document.getElementById('erkek').classList.remove('active');
-document.getElementById('bayan').classList.remove('active');
-document.getElementById(g=='Erkek'?'erkek':'bayan').classList.add('active')
-}
-function enterChat(){
-let nick=document.getElementById('nick').value;
-if(nick==""||gender==""){alert("Rumuz ve Cinsiyet seç!");return}
-document.getElementById('girisyapti').innerText=nick+" → Siteye Giriş Yaptı!";
-document.getElementById('login').style.display='none';
-document.getElementById('chat').style.display='block';
-}
-</script>
-</body>
-</html>
+<div class="main-app" id="mainApp">
+<div class="topbar"><div class="topbar-title" onclick="goHome()">SesliHobi Loby</div><div class="topbar-icons"><i class="fas fa-user-friends" onclick="switchPage('users',this)"><span class="user-count" id="onlineCount">1</span></i><i class="fas fa-comment" onclick="switchPage('messages',this)"></i><i class="fas fa-phone" onclick="switchPage('calls',this)"></i><i class="fas fa-cog" onclick="switchPage('settings',this)"></i></div><div class="bar-line" id="barLine"></div></div>
+<div class="arrow-btn" id="leftArrow" onclick="openLeftPanel()"><i class="fas fa-chevron-left"></i><span class="arrow-badge" id="leftBadge" style="display:none">0</span></div>
+<div class="arrow-btn" id="rightArrow" onclick="openRightPanel()"><i class="fas fa-chevron-right"></i><span class="arrow-badge" id="rightBadge">3</span></div>
+<div class="content" id="content">
+<div class="page active" id="loby"><div class="mic-row"><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div><div class="mic-btn"><i class="fas fa-microphone"></i></div></div><div class="welcome-text">Seslihobi AiLemize Hoşgeldiniz</div></div><div class="page" id="users"><div class="users-page"><div class="users-tabs"><div class="users-tab active" data-list="herkes">Herkes (1)</div><div class="users-tab" data-list="favoriler">Favorilerim (0)</div><div class="users-tab" data-list="arkadas">Arkadaşlarım (0)</div></div><div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Tüm kişilerde ara..." id="userSearch"></div><div class="user-list-container"><div class="user-list active" id="herkes-list"></div><div class="user-list" id="favoriler-list"></div><div class="user-list" id="arkadas-list"></div></div></div></div>
+<div class="page" id="messages"><div class="msg-search"><i class="fas fa-search"></i><input type="text" placeholder="Mesaj kişilerinde ara..."></div><div class="empty-inbox"><i class="fas fa-comment-dots"></i><p>Mesaj kutusu boş</p></div><div class="msg-info">Özel yazışma kayıtlarınız kendi cihazınızda depolanacak. Depolanmasını istemiyorsanız <i class="fas fa-cog"></i> sekmesinden `Özel Mesaj Geçmişi`ni kapatabilirsiniz.<br><br>Bu listedeki mesajlar cihazınızdan listelenir ve uzak sunucularda tutulmaz</div></div>
+<div class="page" id="calls">
+  <div class="calls-page">
+    <div class="calls-tabs">
+      <div class="calls-tab active" data-type="tumu">TÜMÜ</div>
+      <div class="calls-tab" data-type="cevapsiz">CEVAPSIZ</div>
+      <div class="calls-tab" data-type="giden">GİDEN</div>
+      <div class="calls-tab" data-type="gelen">GELEN</div>
+    </div>
+    <div class="calls-search"><i class="fas fa-search"></i><input type="text" placeholder="Tüm çağrılarda ara..."></div>
+    <div class="calls-list-container">
+      <div class="calls-list active" id="tumu-list">
+        <div class="empty-calls"><i class="fas fa-phone"></i><p>Aramalar listesi boş</p></div>
+        <div class="calls-info">Bu listedeki aramalar cihazınızdan listelenir ve uzak sunucularda tutulmaz</div>
+      </div>
+      <div class="calls-list" id="cevapsiz-list">
+        <div class="empty-calls"><i class="fas fa-phone-slash"></i><p>Cevapsız listesi boş</p></div>
+      </div>
+      <div class="calls-list" id="giden-list">
+        <div class="empty-calls"><i class="fas fa-phone-volume"></i><p>Giden listesi boş</p></div>
+      </div>
+      <div class="calls-list" id="gelen-list">
+        <div class="empty-calls"><i class="fas fa-phone-alt"></i><p>Gelen listesi boş</p></div>
+      </div>
+    </div>
+  </div>
+</div><div class="page" id="settings">
+  <div class="settings-page">
+    <div class="profile-card">
+      <img src="https://i.pravatar.cc/60?u=default" class="profile-avatar" id="settingsAvatar">
+      <div class="profile-info">
+        <div class="profile-name" id="settingsNick">Misafir</div>
+        <div class="profile-type">Misafir</div>
+        <div class="profile-status">Çevrimiçi</div>
+      </div>
+      <i class="fas fa-chevron-down profile-arrow"></i>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-item">
+        <i class="fas fa-globe"></i>
+        <div style="flex:1">
+          <div style="font-size:13px;color:#666;margin-bottom:4px">Dil tercihi</div>
+          <select id="langSelect" onchange="changeLang(this.value)" style="width:100%;border:none;background:transparent;font-size:15px;color:#000;outline:none;padding:4px 0">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <i class="fas fa-chevron-down settings-arrow"></i>
+      </div>
+      <div class="settings-item">
+        <i class="fas fa-text-height"></i>
+        <div style="flex:1">
+          <div style="font-size:13px;color:#666;margin-bottom:4px">Sohbet yazı boyutu</div>
+          <select id="fontSizeSelect" onchange="changeFontSize(this.value)" style="width:100%;border:none;background:transparent;font-size:15px;color:#000;outline:none;padding:4px 0">
+            <option value="12">12</option>
+            <option value="14" selected>14</option>
+            <option value="16">16</option>
+            <option value="18">18
